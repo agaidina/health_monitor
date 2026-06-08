@@ -1,0 +1,129 @@
+{
+  "diagnostics": [
+
+    {
+      "name": "cpu_temp",
+      "metric_source_id": 11,
+      "treat_type": 1,
+      "source": {
+        "path": "/sys/class/thermal/thermal_zone0/temp",
+        "unit": 21,
+        "normalize": 31
+      },
+      "checks":
+        {
+          "good": { "min": 0, "max": 70 },
+          "marginal": { "min": 70, "max": 85 },
+          "bad": { "min": 85, "max": 150 }
+        }
+    },
+
+    {
+      "name": "load_average_1m",
+      "metric_source_id": 12,
+      "treat_type": 1,
+      "source": {
+        "path": "/proc/loadavg",
+        "unit": 25,
+        "normalize": 34
+      },
+      "checks":
+        {
+          "field": "load_1m",
+          "good": {"min": 0.0, "max": 1.5 },
+          "marginal": { "min": 1.5, "max": 3.0 },
+          "bad": { "min": 3.0, "max": 4.0 }
+        }
+    },
+
+    {
+      "name": "memory_usage",
+      "metric_source_id": 13,
+      "treat_type": 1,
+      "source": {
+        "path": "/proc/meminfo",
+        "unit": 23,
+        "normalize": 33
+      },
+      "checks":
+        {
+          "field": "mem_occupied_percent",
+          "good": {  "min": 0, "max": 70 },
+          "marginal": { "min": 70, "max": 90 },
+          "bad": { "min": 90, "max": 100 }
+        }
+    },
+
+    {
+      "name": "disk_usage",
+      "metric_source_id": 14,
+      "treat_type": 3,
+      "source": {
+        "command": "df -k",
+        "unit": 23,
+        "filter": {
+          "mountpoint": "/",
+          "fstype": "overlay"
+        },
+        "normalize": 33
+      },
+      "checks":
+        {
+          "good": { "min": 0, "max": 70 },
+          "marginal": { "min": 70, "max": 90 },
+          "bad": { "min": 90, "max": 100 }
+        }
+    },
+
+    {
+      "name": "network_interfaces_wlan",
+      "metric_source_id": 15,
+      "treat_type": 4,
+      "source": {
+        "unit": 26,
+        "normalize": 35,
+        "interface": "wlan0",
+        "command": "ip -j addr"
+      },
+      "checks":
+        {
+          "good": { "state": true },
+          "bad": { "state": false }
+        }
+    },
+
+    {
+      "name": "network_interfaces_eth",
+      "metric_source_id": 16,
+      "treat_type": 4,
+      "source": {
+        "unit": 26,
+        "normalize": 35,
+        "interface": "eth0",
+        "command": "ip -j addr"
+      },
+      "checks":
+        {
+          "good": { "state": true },
+          "bad": { "state": false }
+        }
+    },
+
+    {
+      "name": "test metric to drop",
+      "metric_source_id": 160,
+      "treat_type": 40,
+      "source": {
+        "unit": 260,
+        "normalize": 350,
+        "interface": "test",
+        "command": "testtest"
+      },
+      "checks":
+      {
+        "good": { "state": true },
+        "bad": { "state": false }
+      }
+    }
+  ]
+}
